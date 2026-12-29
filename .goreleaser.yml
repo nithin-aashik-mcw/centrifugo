@@ -3,7 +3,7 @@ version: 2
 project_name: centrifugo
 release:
   github:
-    owner: centrifugal
+    owner: nithin-aashik-mcw
     name: centrifugo
   name_template: '{{.Tag}}'
   prerelease: auto
@@ -19,15 +19,15 @@ brews:
     # Pre-releases are not published to the Homebrew tap.
     skip_upload: auto
     repository:
-      owner: centrifugal
+      owner: nithin-aashik-mcw
       name: homebrew-centrifugo
     directory: Formula
     description: "Scalable real-time messaging server in a language-agnostic way"
     commit_author:
-      name: Alexander Emelin
-      email: frvzmb@gmail.com
+      name: nithin-aashik-mcw
+      email: nithin-aashik-mcw@users.noreply.github.com
     install: bin.install "centrifugo"
-    homepage: "https://github.com/centrifugal/centrifugo"
+    homepage: "https://github.com/nithin-aashik-mcw/centrifugo"
 builds:
 - goos:
   - linux
@@ -86,10 +86,10 @@ dockers:
     goos: linux
     goarch: amd64
     image_templates:
-    - "centrifugo/centrifugo:{{ .Tag }}-amd64"
-    - "{{ if not .Prerelease }}centrifugo/centrifugo:v{{ .Major }}-amd64{{ end }}"
-    - "{{ if not .Prerelease }}centrifugo/centrifugo:v{{ .Major }}.{{ .Minor }}-amd64{{ end }}"
-    - "{{ if not .Prerelease }}centrifugo/centrifugo:latest-amd64{{ end }}"
+    - "ghcr.io/nithin-aashik-mcw/centrifugo:{{ .Tag }}-amd64"
+    - "{{ if not .Prerelease }}ghcr.io/nithin-aashik-mcw/centrifugo:v{{ .Major }}-amd64{{ end }}"
+    - "{{ if not .Prerelease }}ghcr.io/nithin-aashik-mcw/centrifugo:v{{ .Major }}.{{ .Minor }}-amd64{{ end }}"
+    - "{{ if not .Prerelease }}ghcr.io/nithin-aashik-mcw/centrifugo:latest-amd64{{ end }}"
     use: buildx
     build_flag_templates:
     - "--pull"
@@ -108,10 +108,10 @@ dockers:
     goos: linux
     goarch: arm64
     image_templates:
-    - "centrifugo/centrifugo:{{ .Tag }}-arm64v8"
-    - "{{ if not .Prerelease }}centrifugo/centrifugo:v{{ .Major }}-arm64v8{{ end }}"
-    - "{{ if not .Prerelease }}centrifugo/centrifugo:v{{ .Major }}.{{ .Minor }}-arm64v8{{ end }}"
-    - "{{ if not .Prerelease }}centrifugo/centrifugo:latest-arm64v8{{ end }}"
+    - "ghcr.io/nithin-aashik-mcw/centrifugo:{{ .Tag }}-arm64v8"
+    - "{{ if not .Prerelease }}ghcr.io/nithin-aashik-mcw/centrifugo:v{{ .Major }}-arm64v8{{ end }}"
+    - "{{ if not .Prerelease }}ghcr.io/nithin-aashik-mcw/centrifugo:v{{ .Major }}.{{ .Minor }}-arm64v8{{ end }}"
+    - "{{ if not .Prerelease }}ghcr.io/nithin-aashik-mcw/centrifugo:latest-arm64v8{{ end }}"
     use: buildx
     build_flag_templates:
     - "--pull"
@@ -127,22 +127,22 @@ dockers:
     - "--platform=linux/arm64/v8"
 docker_manifests:
   # Floating tags (latest, vX, vX.Y) are not pushed for pre-releases (skip_push: auto).
-  - name_template: centrifugo/centrifugo:{{ .Tag }}
+  - name_template: ghcr.io/nithin-aashik-mcw/centrifugo:{{ .Tag }}
     image_templates:
-      - centrifugo/centrifugo:{{ .Tag }}-arm64v8
-      - centrifugo/centrifugo:{{ .Tag }}-amd64
-  - name_template: centrifugo/centrifugo:v{{ .Major }}
+      - ghcr.io/nithin-aashik-mcw/centrifugo:{{ .Tag }}-arm64v8
+      - ghcr.io/nithin-aashik-mcw/centrifugo:{{ .Tag }}-amd64
+  - name_template: ghcr.io/nithin-aashik-mcw/centrifugo:v{{ .Major }}
     skip_push: auto
     image_templates:
-      - centrifugo/centrifugo:{{ .Tag }}-arm64v8
-      - centrifugo/centrifugo:{{ .Tag }}-amd64
-  - name_template: centrifugo/centrifugo:v{{ .Major }}.{{ .Minor }}
+      - ghcr.io/nithin-aashik-mcw/centrifugo:{{ .Tag }}-arm64v8
+      - ghcr.io/nithin-aashik-mcw/centrifugo:{{ .Tag }}-amd64
+  - name_template: ghcr.io/nithin-aashik-mcw/centrifugo:v{{ .Major }}.{{ .Minor }}
     skip_push: auto
     image_templates:
-      - centrifugo/centrifugo:{{ .Tag }}-arm64v8
-      - centrifugo/centrifugo:{{ .Tag }}-amd64
-  - name_template: centrifugo/centrifugo:latest
+      - ghcr.io/nithin-aashik-mcw/centrifugo:{{ .Tag }}-arm64v8
+      - ghcr.io/nithin-aashik-mcw/centrifugo:{{ .Tag }}-amd64
+  - name_template: ghcr.io/nithin-aashik-mcw/centrifugo:latest
     skip_push: auto
     image_templates:
-      - centrifugo/centrifugo:{{ .Tag }}-arm64v8
-      - centrifugo/centrifugo:{{ .Tag }}-amd64
+      - ghcr.io/nithin-aashik-mcw/centrifugo:{{ .Tag }}-arm64v8
+      - ghcr.io/nithin-aashik-mcw/centrifugo:{{ .Tag }}-amd64

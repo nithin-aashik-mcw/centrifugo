@@ -45,8 +45,8 @@ TMP_BINARIES_DIR=`mktemp -d`
 ARCH=amd64
 NAME=centrifugo
 LICENSE=MIT
-URL="https://github.com/centrifugal/centrifugo"
-MAINTAINER="frvzmb@gmail.com"
+URL="https://github.com/nithin-aashik-mcw/centrifugo"
+MAINTAINER="nithin-aashik-mcw@users.noreply.github.com"
 VENDOR=centrifugo
 DESCRIPTION="Real-time messaging server"
 
