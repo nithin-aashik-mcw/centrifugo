@@ -1,0 +1,68 @@
+name: fork-release-test
+# Trial release in a fork: publishes archives, SBOMs and checksums as a draft
+# GitHub release of the repository the workflow runs in. Nothing else is
+# published. Tags have no "v" prefix, so release.yml does not run for them.
+on:
+  push:
+    tags:
+      - '0.0.0-*'
+permissions:
+  contents: write
+jobs:
+  release:
+    name: Draft release in fork
+    if: github.repository != 'centrifugal/centrifugo'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      GOTOOLCHAIN: local
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup
+          df -h /
+
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # Same tool versions as in release.yml.
+      - name: Install Go
+        uses: actions/setup-go@v7
+        with:
+          go-version: 1.27.5
+          cache: false
+
+      - name: Install syft
+        uses: anchore/sbom-action/download-syft@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+        with:
+          syft-version: v1.54.1
+
+      - name: Install GoReleaser
+        uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
+        with:
+          version: v2.18.3
+          install-only: true
+
+      # The release configuration, publishing to this repository only.
+      - name: Prepare configuration
+        run: |
+          yq '
+            .release.github.owner = strenv(GITHUB_REPOSITORY_OWNER) |
+            .release.github.name = (strenv(GITHUB_REPOSITORY) | split("/") | .[1]) |
+            .release.draft = true |
+            del(.release.extra_files, .checksum.extra_files, .brews, .dockers, .docker_manifests, .signs)
+          ' .goreleaser.yml > "$RUNNER_TEMP/goreleaser.yml"
+          cat "$RUNNER_TEMP/goreleaser.yml"
+          grep -q 'owner: centrifugal$' "$RUNNER_TEMP/goreleaser.yml" && exit 1
+          echo "Trial release from a fork, not an official Centrifugo release." > "$RUNNER_TEMP/notes.md"
+
+      - name: Release on Github
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          STATS_ENDPOINT: ""
+          STATS_TOKEN: ""
+        run: |
+          export UNIX_NOW="$(date +%s)"
+          goreleaser release -f "$RUNNER_TEMP/goreleaser.yml" --clean --timeout 40m --release-notes="$RUNNER_TEMP/notes.md"
